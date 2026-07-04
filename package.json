@@ -2,15 +2,23 @@
   "name": "basic-website",
   "version": "1.0.0",
   "description": "A webpack starter project for learning HTML + CSS + JavaScript",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/basic-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/basic-website/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/basic-website#readme",
   "main": "src/index.js",
   "scripts": {
     "start": "webpack serve --mode development --open",
     "build": "webpack --mode production",
     "watch": "webpack --mode development --watch"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["webpack", "html", "css", "javascript", "learning", "frontend"],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
   "devDependencies": {
     "css-loader": "^7.1.4",
     "html-webpack-plugin": "^5.6.7",
