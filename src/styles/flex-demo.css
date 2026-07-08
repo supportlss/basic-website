@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.tip {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* ============ 示例 1：用 Flex 搭整页骨架 ============ */
+/* 注意：Flex 是一维的，整页布局需要“外层竖排 + 中间行内嵌套横排”两层 flex */
+.layout {
+  display: flex;
+  flex-direction: column; /* 外层：头部、主体、底部 竖向排列 */
+  gap: 10px;
+  height: 500px;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.header,
+.footer {
+  background: #16a34a;
+  flex: 0 0 auto; /* 不放大不缩小，高度由内容/下面的高度决定 */
+}
+
+.header {
+  height: 60px;
+}
+
+.footer {
+  height: 40px;
+}
+
+/* 中间那一行需要再套一层 flex 来横向放 sidebar + main */
+.middle {
+  display: flex;
+  flex: 1 1 auto; /* 撑满头尾之间的剩余高度，相当于 Grid 的 1fr */
+  gap: 10px;
+  min-height: 0; /* 防止内容把高度撑破 */
+}
+
+.sidebar {
+  flex: 0 0 200px; /* 固定宽 200px（不放大不缩小，基准 200px） */
+  background: #22c55e;
+}
+
+.main {
+  flex: 1 1 auto; /* 占满剩余宽度，相当于 Grid 的 1fr */
+  background: #86efac;
+  color: #1d1d1f;
+}
+
+/* 区块公共样式 */
+.header,
+.footer,
+.sidebar,
+.main {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+/* ============ 示例 2：用 Flex 做卡片网格 ============ */
+/* Flex 换行靠 flex-wrap，但每个卡片宽度要自己算好百分比 */
+.gallery {
+  display: flex;
+  flex-wrap: wrap; /* 允许换行 */
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  /* 3 列：每个宽度 = (100% - 2 个间距) / 3，需要手动算 */
+  flex: 0 0 calc((100% - 32px) / 3);
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #16a34a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

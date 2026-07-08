@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flex 布局 Demo</title>
+  </head>
+  <body>
+    <h1>CSS Flexbox 布局 Demo</h1>
+    <p class="tip">
+      和 grid-demo.html 是同样的布局，但用 Flex 实现。注意整页骨架需要
+      middle 这一层额外嵌套
+    </p>
+
+    <!-- 示例 1：整页骨架。Flex 需要外层竖排 + middle 再横排两层 -->
+    <div class="layout">
+      <div class="header">header（外层 column 的第一项）</div>
+      <div class="middle">
+        <div class="sidebar">sidebar</div>
+        <div class="main">main（flex:1 撑满剩余空间）</div>
+      </div>
+      <div class="footer">footer（外层 column 的最后一项）</div>
+    </div>
+
+    <!-- 示例 2：3 列卡片网格。靠 flex-wrap + 手动计算宽度 -->
+    <div class="gallery">
+      <div class="card">1</div>
+      <div class="card">2</div>
+      <div class="card">3</div>
+      <div class="card">4</div>
+      <div class="card">5</div>
+      <div class="card">6</div>
+    </div>
+  </body>
+</html>

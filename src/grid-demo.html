@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid 布局 Demo</title>
+  </head>
+  <body>
+    <h1>CSS Grid 布局 Demo</h1>
+    <p class="tip">
+      试着修改 src/styles/grid-demo.css 里的
+      grid-template-columns / rows / areas，保存后页面会自动刷新
+    </p>
+
+    <!-- 示例 1：用 grid-template-areas 搭整页骨架 -->
+    <div class="layout">
+      <div class="header">header（横跨两列）</div>
+      <div class="sidebar">sidebar</div>
+      <div class="main">main（1fr 撑满剩余空间）</div>
+      <div class="footer">footer（横跨两列）</div>
+    </div>
+
+    <!-- 示例 2：3 列卡片网格 -->
+    <div class="gallery">
+      <div class="card">1</div>
+      <div class="card">2</div>
+      <div class="card">3</div>
+      <div class="card">4</div>
+      <div class="card">5</div>
+      <div class="card">6</div>
+    </div>
+  </body>
+</html>
