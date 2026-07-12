@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商城 Demo - 纯 HTML + CSS</title>
+  </head>
+  <body>
+    <div class="shopping-wrapper">
+      <!-- 头部：sticky 定位，滚动时粘在顶部 -->
+      <header class="site-header-wrapper">
+        <div class="site-header">
+          <div class="logo">LIFESTYLE</div>
+          <nav>
+            <a href="#">首页</a>
+            <a href="#">分类</a>
+            <a href="#">优惠</a>
+            <a href="#">我的</a>
+          </nav>
+
+        </div>
+       
+      </header>
+
+      <div class="container">
+        <!-- 左侧菜单栏：用 checkbox hack 实现纯 CSS 点击展开二级菜单 -->
+        <!--
+          原理：
+          1. 一个隐藏的 <input type="checkbox">
+          2. <label for="..."> 点击时会切换这个 checkbox 的选中状态
+          3. CSS 用 :checked ~ .submenu 选中「被勾选后」的兄弟元素来展开菜单
+        -->
+        <aside class="sidebar">
+          <h3>商品分类</h3>
+
+          <div class="menu-item">
+            <input type="checkbox" id="menu-1" class="menu-toggle" checked />
+            <label for="menu-1" class="menu-title">
+              <span>电子数码</span>
+              <i class="arrow"></i>
+            </label>
+            <ul class="submenu">
+              <li>手机</li>
+              <li>耳机</li>
+              <li>智能手表</li>
+              <li>相机</li>
+            </ul>
+          </div>
+
+          <div class="menu-item">
+            <input type="checkbox" id="menu-2" class="menu-toggle" />
+            <label for="menu-2" class="menu-title">
+              <span>家居生活</span>
+              <i class="arrow"></i>
+            </label>
+            <ul class="submenu">
+              <li>厨房用品</li>
+              <li>床品</li>
+              <li>收纳</li>
+              <li>香薰</li>
+            </ul>
+          </div>
+
+          <div class="menu-item">
+            <input type="checkbox" id="menu-3" class="menu-toggle" />
+            <label for="menu-3" class="menu-title">
+              <span>旅行出行</span>
+              <i class="arrow"></i>
+            </label>
+            <ul class="submenu">
+              <li>行李箱</li>
+              <li>背包</li>
+              <li>旅行配件</li>
+            </ul>
+          </div>
+
+          <div class="menu-item">
+            <input type="checkbox" id="menu-4" class="menu-toggle" />
+            <label for="menu-4" class="menu-title">
+              <span>美妆护肤</span>
+              <i class="arrow"></i>
+            </label>
+            <ul class="submenu">
+              <li>护肤</li>
+              <li>彩妆</li>
+              <li>香水</li>
+            </ul>
+          </div>
+
+          <div class="menu-item">
+            <input type="checkbox" id="menu-5" class="menu-toggle" />
+            <label for="menu-5" class="menu-title">
+              <span>美食佳酿</span>
+              <i class="arrow"></i>
+            </label>
+            <ul class="submenu">
+              <li>咖啡</li>
+              <li>茶</li>
+              <li>红酒</li>
+              <li>零食</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- 右侧商品展示列表：静态卡片 -->
+        <main class="content">
+          <h2>全部商品</h2>
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p1/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">无线降噪耳机</div>
+                <div class="price">HK$ 1,299</div>
+                <div class="miles">或 13,000 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p2/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">智能运动手表</div>
+                <div class="price">HK$ 899</div>
+                <div class="miles">或 9,000 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p3/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">便携咖啡机</div>
+                <div class="price">HK$ 599</div>
+                <div class="miles">或 6,000 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p4/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">轻量行李箱</div>
+                <div class="price">HK$ 1,080</div>
+                <div class="miles">或 10,800 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p5/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">香薰礼盒</div>
+                <div class="price">HK$ 450</div>
+                <div class="miles">或 4,500 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p6/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">精品红酒</div>
+                <div class="price">HK$ 780</div>
+                <div class="miles">或 7,800 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p7/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">护肤套装</div>
+                <div class="price">HK$ 660</div>
+                <div class="miles">或 6,600 里数兑换</div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-media">
+              <img src="https://picsum.photos/seed/p8/300/200" alt="商品图" />
+            </div>
+              <div class="product-info">
+                <div class="name">双肩旅行包</div>
+                <div class="price">HK$ 520</div>
+                <div class="miles">或 5,200 里数兑换</div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+    </div>
+ 
+  </body>
+</html>

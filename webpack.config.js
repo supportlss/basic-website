@@ -2,13 +2,18 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = {
-  // 入口文件：webpack 从这里开始分析依赖
-  entry: "./src/index.js",
+  // 入口文件：每个页面一个入口，webpack 从这里开始分析依赖
+  entry: {
+    index: "./src/index.js",
+    "grid-demo": "./src/grid-demo.js",
+    "flex-demo": "./src/flex-demo.js",
+    "shop-demo": "./src/shop-demo.js",
+  },
 
   // 输出配置：打包后的文件放在 dist 目录
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "bundle.[contenthash].js",
+    filename: "[name].[contenthash].js", // [name] 会替换成入口名 index / grid-demo
     clean: true, // 每次构建前清空 dist 目录
   },
 
@@ -28,10 +33,30 @@ module.exports = {
   },
 
   plugins: [
-    // 自动生成 HTML 并注入打包后的 JS
+    // 首页：只注入 index 的 JS
     new HtmlWebpackPlugin({
       template: "./src/index.html",
+      filename: "index.html",
       title: "学习 HTML + CSS + JavaScript",
+      chunks: ["index"],
+    }),
+    // Grid 布局 demo 页：只注入 grid-demo 的 JS
+    new HtmlWebpackPlugin({
+      template: "./src/grid-demo.html",
+      filename: "grid-demo.html",
+      chunks: ["grid-demo"],
+    }),
+    // Flex 布局 demo 页：只注入 flex-demo 的 JS
+    new HtmlWebpackPlugin({
+      template: "./src/flex-demo.html",
+      filename: "flex-demo.html",
+      chunks: ["flex-demo"],
+    }),
+    // 商城 demo 页：sticky 头部 + 二级菜单 + 商品列表
+    new HtmlWebpackPlugin({
+      template: "./src/shop-demo.html",
+      filename: "shop-demo.html",
+      chunks: ["shop-demo"],
     }),
   ],
 
